@@ -1,0 +1,102 @@
+[gd_scene format=3 uid="uid://dx2lvuxxso5hh"]
+
+[ext_resource type="Script" uid="uid://w02bmeibrhd5" path="res://Script/enemy.gd" id="1_0uhf2"]
+[ext_resource type="Texture2D" uid="uid://diea2rrlkhv3r" path="res://Sprite/Enemy1/en1.png" id="1_hdm6b"]
+[ext_resource type="Texture2D" uid="uid://16mnesq1cpys" path="res://Sprite/Enemy1/en2.png" id="2_0uhf2"]
+[ext_resource type="Texture2D" uid="uid://dm31d86p81yf0" path="res://Sprite/Enemy1/en3.png" id="3_0stek"]
+[ext_resource type="Texture2D" uid="uid://cdxbkbks5e6oa" path="res://Sprite/Enemy1/en4.png" id="4_mk87a"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3vkgi"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_hdm6b")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_0uhf2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_0stek")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_mk87a")
+}],
+"loop": true,
+"name": &"Idele",
+"speed": 7.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_0uhf2"]
+radius = 30.0
+height = 84.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hdm6b"]
+size = Vector2(81, 53)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hdm6b"]
+radius = 18.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_0stek"]
+radius = 40.0
+height = 100.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_0uhf2"]
+radius = 378.0119
+
+[node name="Enemy" type="CharacterBody2D" unique_id=301866131]
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("1_0uhf2")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1811157657]
+sprite_frames = SubResource("SpriteFrames_3vkgi")
+animation = &"Idele"
+frame_progress = 0.25002104
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1467288872]
+visible = false
+position = Vector2(6, -12)
+shape = SubResource("CapsuleShape2D_0uhf2")
+
+[node name="body" type="Area2D" parent="." unique_id=1478073803]
+visible = false
+position = Vector2(5, -6)
+collision_layer = 8
+collision_mask = 4
+
+[node name="Body" type="CollisionShape2D" parent="body" unique_id=1627131164]
+position = Vector2(3, 4)
+shape = SubResource("RectangleShape2D_hdm6b")
+
+[node name="head" type="Area2D" parent="." unique_id=256354858]
+visible = false
+position = Vector2(-2, -8)
+collision_layer = 8
+collision_mask = 4
+
+[node name="Head" type="CollisionShape2D" parent="head" unique_id=1069635125]
+position = Vector2(6, -40)
+shape = SubResource("CircleShape2D_hdm6b")
+
+[node name="hitbox" type="Area2D" parent="." unique_id=856034677]
+collision_layer = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="hitbox" unique_id=963055630]
+position = Vector2(7, -19)
+shape = SubResource("CapsuleShape2D_0stek")
+
+[node name="Knockback" type="Timer" parent="." unique_id=1170166184]
+wait_time = 0.1
+
+[node name="Detection" type="Area2D" parent="." unique_id=1006450337]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Detection" unique_id=1524549166]
+position = Vector2(6, -18)
+shape = SubResource("CircleShape2D_0uhf2")
+
+[connection signal="area_entered" from="body" to="." method="_on_body_area_entered"]
+[connection signal="area_entered" from="head" to="." method="_on_head_area_entered"]
+[connection signal="body_entered" from="hitbox" to="." method="_on_area_2d_body_entered"]
+[connection signal="timeout" from="Knockback" to="." method="_on_knockback_timeout"]
+[connection signal="body_entered" from="Detection" to="." method="_on_detection_body_entered"]
+[connection signal="body_exited" from="Detection" to="." method="_on_detection_body_exited"]

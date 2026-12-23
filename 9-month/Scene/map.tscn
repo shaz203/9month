@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://co7ytdas4m1mt"]
+
+[ext_resource type="Texture2D" uid="uid://b3o13r0ma85ex" path="res://Sprite/whit.png" id="1_ex5br"]
+[ext_resource type="Script" uid="uid://dpda4fubyu2am" path="res://Script/terrain.gd" id="2_5mejs"]
+[ext_resource type="PackedScene" uid="uid://ep6gksuuffxh" path="res://Sprite/player/player.tscn" id="3_s12we"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_s12we"]
+texture = ExtResource("1_ex5br")
+texture_region_size = Vector2i(80, 80)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-38.948696, -40.077644, 39.51317, -40.077644, 40.64212, 40.077644, -39.51317, 39.51317)
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-38.948696, -40.077644, 39.51317, -40.077644, 40.64212, 40.077644, -39.51317, 39.51317)
+2:0/0 = 0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-38.948696, -40.077644, 39.51317, -40.077644, 40.64212, 40.077644, -39.51317, 39.51317)
+3:0/0 = 0
+3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-38.948696, -40.077644, 39.51317, -40.077644, 40.64212, 40.077644, -39.51317, 39.51317)
+0:1/0 = 0
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-38.948696, -40.077644, 39.51317, -40.077644, 40.64212, 40.077644, -39.51317, 39.51317)
+1:1/0 = 0
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-38.948696, -40.077644, 39.51317, -40.077644, 40.64212, 40.077644, -39.51317, 39.51317)
+2:1/0 = 0
+2:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-38.948696, -40.077644, 39.51317, -40.077644, 40.64212, 40.077644, -39.51317, 39.51317)
+3:1/0 = 0
+3:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-38.948696, -40.077644, 39.51317, -40.077644, 40.64212, 40.077644, -39.51317, 39.51317)
+
+[sub_resource type="TileSet" id="TileSet_54rcs"]
+physics_layer_0/collision_layer = 2
+physics_layer_0/collision_mask = 9
+sources/0 = SubResource("TileSetAtlasSource_s12we")
+
+[node name="Map" type="Node2D" unique_id=648306590]
+
+[node name="World" type="Node2D" parent="." unique_id=761984610]
+
+[node name="Terrain" type="TileMapLayer" parent="World" unique_id=1217614513]
+tile_set = SubResource("TileSet_54rcs")
+script = ExtResource("2_5mejs")
+ground_height = 15
+
+[node name="player" parent="." unique_id=324868880 instance=ExtResource("3_s12we")]
+position = Vector2(128, -96)
